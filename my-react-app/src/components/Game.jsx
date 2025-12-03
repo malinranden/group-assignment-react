@@ -6,11 +6,11 @@ const Game = () => {
     const [playerChoice, setPlayerChoice] = useState("");
     const [computerChoice, setComputerChoice] = useState("");
     const [result, setResult] = useState("");
-    const [score, setScore] = useState({"player 0, computer 0"});
+    const [score, setScore] = useState({player: 0, computer: 0});
 
     const play = (choice) => {
         const computer = choices [Math.floor(Math.random() *3)];
-        setPlayerchoice(computer);
+        setPlayerChoice(choice);
         setComputerChoice(computer);
 
         if (choice === computer) {
@@ -20,8 +20,14 @@ const Game = () => {
             (choice === 'paper' && computer === 'rock') ||
             (choice === 'scissors' && computer === 'paper')
         ) {
+    
             setResult("You win!");
-            setScore({...score,computer: score.computer + 1});
+            setScore({...score, player: score.player + 1});
+
+        } else {
+
+            setResult("Computer wins!");
+            setScore({...score, computer: score.computer + 1});
 
         } 
          } ;
