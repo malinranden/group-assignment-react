@@ -1,0 +1,41 @@
+body {
+    /* height: 100vh; */
+    /* display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; */
+    background-color: aqua;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+#root {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.Home {
+    background-image: url('./assets/thesimpsons.jpg');
+    /* background-size: cover; */
+    background-position: center;
+
+    max-width: 800px;
+    width: 100%;
+    min-height: 500px;
+    
+    border: 20px solid rgba(0, 0, 0, 0.326);
+    border-radius: 7em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 20%;
+}
+.Home > h1 {
+    font-size: 100px;
+    color: rgba(0, 0, 0, 0.614);
+    font-family: 'Courier New', Courier, monospace;
+    
+}
