@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import Card from "./Card";
+// import PopupCharacter from "./PopupCharacter";
 
 function Character() {
     const [character, setCharchter] = useState([]);
@@ -13,90 +15,68 @@ function Character() {
             console.log("Error fetching data", error);
         }
     }
-    const IMAGE_MAP = {
-        1: "https://upload.wikimedia.org/wikipedia/en/0/02/Homer_Simpson_2006.png",
-        2: "https://upload.wikimedia.org/wikipedia/en/1/16/Marge_Simpson.png",
-        3: "https://cdn.pixabay.com/photo/2015/03/01/21/44/bart-655318_1280.png",
-        4: "https://upload.wikimedia.org/wikipedia/en/e/ec/Lisa_Simpson.png",
-        5: "https://upload.wikimedia.org/wikipedia/en/0/0b/Maggie_Simpson.png"
+    const image = {
+        0: "https://cdn.thesimpsonsapi.com/500/character/1.webp",
+        1: "https://cdn.thesimpsonsapi.com/500/character/2.webp",
+        2: "https://cdn.thesimpsonsapi.com/500/character/3.webp",
+        3: "https://cdn.thesimpsonsapi.com/500/character/4.webp",
+        4: "https://cdn.thesimpsonsapi.com/500/character/5.webp",
     };
     useEffect(() => {fetchData();}, []);
+
+    // const [popupInfo, setPopupInfo] = useState({
+    //     title: "This is a window with information", 
+    //     info: "This is the information", 
+    // }); 
+
+    // const [openPopup, setOpenPopup] = useState(false); 
+    // const openGame = () => {
+    //     setOpenPopup(false); 
+    // };
     return (
         <>
-            <p>Play rock, paper, scissors against {character[0]?.name}!</p> 
-            <img
-                src={IMAGE_MAP[1]} // this is the const IMAGE_MAP array
-                alt={character[0]?.name} // this is the array from the simpsons api website
-                style={{ width: "200px" }}
-            />
-            <ul>
-                <li>Age: {character[0]?.age}</li>
-                <li>Name: {character[0]?.name}</li>
-                <li>Occupation: {character[0]?.occupation}</li>
-            </ul>
-            <button>Start game</button>
-
-            {/* if we want several options as characters? */}
-            {/* <div>
-                    <p>Age:{character[2]?.age}</p>
-            </div> */}
+            <div className="opponents-background">
+                <h1>Choose your opponent!</h1> 
+                <div className="opponents-div">
+                    <Card 
+                        title={character[0]?.name}
+                        image={image[0]}
+                        age={character[0]?.age}
+                        birthdate={character[0]?.birthdate}
+                        occupation={character[0]?.occupation}
+                        // onClick={() => setOpenPopup(true)}
+                    />
+                    <Card 
+                        title={character[1]?.name}
+                        image={image[1]}
+                        age={character[1]?.age}
+                        birthdate={character[1]?.birthdate}
+                        occupation={character[1]?.occupation}
+                    />
+                    <Card
+                        title={character[2]?.name}
+                        image={image[2]}
+                        age={character[2]?.age}
+                        birthdate={character[2]?.birthdate}
+                        occupation={character[2]?.occupation}
+                    />
+                    <Card 
+                        title={character[3]?.name}
+                        image={image[3]}
+                        age={character[3]?.age}
+                        birthdate={character[3]?.birthdate}
+                        occupation={character[3]?.occupation}
+                    />
+                    <Card 
+                        title={character[4]?.name}
+                        image={image[4]}
+                        age={character[4]?.age}
+                        birthdate={character[4]?.birthdate}
+                        occupation={character[4]?.occupation}
+                    />
+                </div>
+            </div>
         </>
     )
-}
+} // wanted me to add a curly brackets, dont know why??
 export default Character;
-
-
-
-
-
-
-
-// import { useEffect, useState } from "react";
-
-// const IMAGE_MAP = {
-//   1: "https://upload.wikimedia.org/wikipedia/en/0/02/Homer_Simpson_2006.png",
-//   2: "https://upload.wikimedia.org/wikipedia/en/1/16/Marge_Simpson.png",
-//   3: "https://cdn.pixabay.com/photo/2015/03/01/21/44/bart-655318_1280.png",
-//   4: "https://upload.wikimedia.org/wikipedia/en/e/ec/Lisa_Simpson.png",
-//   5: "https://upload.wikimedia.org/wikipedia/en/0/0b/Maggie_Simpson.png"
-// };
-
-// function Character() {
-//   const [character, setCharacter] = useState(null);
-
-//   const fetchData = async () => {
-//     try {
-//       const response = await fetch("https://thesimpsonsapi.com/api/characters/3");
-//       const data = await response.json();
-//       setCharacter(data);
-//     } catch (error) {
-//       console.log("Error fetching data", error);
-//     }
-//   };
-
-//   useEffect(() => {
-//     fetchData();
-//   }, []);
-
-//   return (
-//     <>
-//       <p>Hello</p>
-
-//       {character && (
-//         <>
-//           <p>Name: {character.name}</p>
-//           <p>Age: {character.age}</p>
-
-//           {/* Use mapped image instead of broken API image */}
-//           <img
-//             src={IMAGE_MAP[character.id]}
-//             alt={character.name}
-//             style={{ width: "200px" }}
-//           />
-//         </>
-//       )}
-//     </>
-//   );
-// }
-
-// export default Character;
