@@ -1,10 +1,9 @@
 import './Card.css'
-// import PopupCharacter from "./PopupCharacter";
 
 function Card (props) {
     return (
         <>
-            <div className="card-container">
+            <div id={props.id} className="card-container" onClick={props.onClick} >
                 <h1>{props.title}</h1>
                 <img src={props.image} alt={props.title} className='img-character' />
                 <p>Age: {props.age}</p>

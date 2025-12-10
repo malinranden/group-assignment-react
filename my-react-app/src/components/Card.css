@@ -7,10 +7,16 @@
     text-align: center;
     max-width: 250px;
     display: inline-block;
+    box-sizing: border-box; /* ? */
 }
 .card-container:hover {
     transform: scale(1.1);
+    /* z-index: 1; */
 }
+/* is this needed? */
+/* .card-container:active {
+    transform: scale(1.1);
+} */
 
 .img-character {
     max-width: 60%;
@@ -29,4 +35,8 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+}
+
+.btn-startgame {
+    margin-top: 30px;
 }

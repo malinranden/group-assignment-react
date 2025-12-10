@@ -2,7 +2,8 @@ import {BrowserRouter, Routes, Route} from "react-router-dom";
 // import Navbar from "./Navbar.jsx";
 import Home from './Home.jsx'
 import Character from './components/Character.jsx'
-import Card from "./components/Card.jsx";
+// import Card from "./components/Card.jsx";
+import Game from "./pages/Game/GameUI.jsx";
 
 function App() {
 
@@ -13,8 +14,8 @@ function App() {
       {/* <Navbar></Navbar> */}
         <Routes>
           <Route path="/" element={<Home/>} />
-          <Route path="/homer" element={<Character/>} />
-          <Route path="/card" element={<Card/>} />
+          <Route path="/character" element={<Character/>} />
+          <Route path="/game" element={<Game/>} />
         </Routes>
       </BrowserRouter>
     
